@@ -3,33 +3,33 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>THE GOLDEN FIVE COMPANY LIMITED</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif;line-height:1.6}
-header{text-align:center;padding:22px;border-bottom:1px solid #d6ad55}
-header h2,h2{color:#d6ad55}
-header h2{letter-spacing:2px;margin:0}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:15px;background:#151515}
-nav a{color:white;text-decoration:none;padding:7px 10px}
+header,footer{text-align:center;padding:22px;background:#111;border-bottom:1px solid #d6ad55}
+header h2,h2,h3{color:#e1bd67}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:14px;background:#151515}
+nav a{color:white;text-decoration:none;padding:7px}
 nav a:hover{color:#e1bd67}
-.hero{text-align:center;padding:65px 15px;background:linear-gradient(140deg,#080808,#30240d)}
-.hero h1{font-size:clamp(28px,5vw,42px);color:#e1bd67}
-.hero p{color:#ddd}
-section{text-align:center;padding:42px 15px;scroll-margin-top:15px}
+.hero{text-align:center;padding:60px 15px;background:linear-gradient(140deg,#080808,#30240d)}
+.hero h1{color:#e1bd67;font-size:clamp(27px,5vw,42px)}
+section{text-align:center;padding:40px 15px;scroll-margin-top:15px}
 .wrap{max-width:1050px;margin:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;text-align:left}
 .card{background:#171717;padding:22px;border:1px solid #80662e;border-radius:8px}
-.card h3{color:#e1bd67;margin-top:0}
 .card p{color:#ccc}
-.btn{display:inline-block;background:#d6ad55;color:#080808;padding:12px 18px;text-decoration:none;font-weight:bold;border-radius:4px;margin:7px}
+.btn,button{display:inline-block;background:#d6ad55;color:#080808;padding:12px 18px;text-decoration:none;font-weight:bold;border:0;border-radius:4px;margin:6px;cursor:pointer}
 .secondary{background:transparent;color:#e1bd67;border:1px solid #d6ad55}
-.notice{background:#211b0e;border:1px solid #80662e;padding:15px;border-radius:6px;text-align:left;color:#f1dfb7;margin:18px auto;max-width:850px}
-.tag{color:#e1bd67;font-size:12px;border:1px solid #80662e;padding:3px 8px;border-radius:20px}
-footer{text-align:center;padding:25px;background:#151515;color:#aaa}
+input,select{width:100%;padding:13px;margin:7px 0;background:#080808;color:white;border:1px solid #80662e;border-radius:4px}
+.notice{background:#211b0e;border:1px solid #80662e;padding:15px;border-radius:6px;color:#f1dfb7;margin:15px auto}
 .small{font-size:13px;color:#aaa}
+.hidden{display:none!important}
+#message{white-space:pre-wrap;color:#e1bd67;margin:12px 0}
+.activity{padding:12px;background:#171717;border:1px solid #80662e;border-radius:5px}
 </style>
 </head>
 <body>
@@ -84,68 +84,60 @@ footer{text-align:center;padding:25px;background:#151515;color:#aaa}
 <section id="members">
 <div class="wrap">
 <h2>MEMBER PLATFORM</h2>
-<p>Welcome to the planned online member workspace.</p>
-<div class="notice"><strong>Development preview:</strong> Member registration, login, balances and payments are not activated yet. Secure account connections and testing are still required.</div>
+<p>Register or sign in to access your personal account.</p>
+
 <div class="grid">
-<div class="card">
-<span class="tag">Planned</span>
-<h3>Member Registration</h3>
-<p>Create a member account and access your personal dashboard once registration is connected.</p>
+<div class="card" id="authCard">
+<h3 id="formTitle">Create a member account</h3>
+<div id="registerFields">
+<input id="fullName" type="text" placeholder="Your full name" autocomplete="name">
 </div>
-<div class="card">
-<span class="tag">Planned</span>
-<h3>Member Dashboard</h3>
-<p>View your profile, activity submissions, approved earnings and account history.</p>
+<input id="email" type="email" placeholder="Email address" autocomplete="email">
+<input id="password" type="password" placeholder="Password (at least 6 characters)" autocomplete="new-password">
+<button id="signupBtn" onclick="signUp()">Create account</button>
+<button id="loginBtn" class="secondary" onclick="signIn()">Sign in</button>
+<button class="secondary" onclick="resetPassword()">Forgot password?</button>
+<p class="small">By registering, you agree to follow the company's published membership rules.</p>
 </div>
-<div class="card">
-<span class="tag">Planned</span>
-<h3>Learning Centre</h3>
-<p>Learn useful skills and understand how to access genuine opportunities.</p>
-</div>
-<div class="card">
-<span class="tag">Planned</span>
-<h3>Jobs & Marketplace</h3>
-<p>Explore genuine job opportunities and services offered by members.</p>
-</div>
-<div class="card">
-<span class="tag">Planned</span>
-<h3>Wallet</h3>
-<p>View approved activity earnings and referral commissions separately.</p>
-</div>
-<div class="card">
-<span class="tag">Planned</span>
-<h3>M-Pesa Withdrawals</h3>
-<p>Submit withdrawal requests from eligible, approved referral balances.</p>
+
+<div class="card hidden" id="dashboard">
+<h3>My Member Dashboard</h3>
+<p id="welcome"></p>
+<p id="accountEmail" class="small"></p>
+<div class="notice" id="profileStatus">Checking your member record...</div>
+<p id="profileDetails"></p>
+<button onclick="signOut()">Sign out</button>
 </div>
 </div>
+<div id="message" role="status" aria-live="polite"></div>
+<div class="notice">Member applications may require CEO approval. Account registration does not guarantee earnings or approval.</div>
 </div>
 </section>
 
 <section id="activities">
 <div class="wrap">
 <h2>ACTIVITY CATEGORIES</h2>
-<p>These are the 17 planned activity categories.</p>
-<p class="small">Activities will only be opened when genuine tasks, eligibility conditions and reward budgets are ready.</p>
+<p class="small">Activities become available when genuine tasks and reward budgets are approved.</p>
 <div class="grid">
-<div class="card"><h3>Online Surveys</h3></div>
-<div class="card"><h3>Watching YouTube Videos</h3></div>
-<div class="card"><h3>Article Writing</h3></div>
-<div class="card"><h3>Blog Writing</h3></div>
-<div class="card"><h3>Story Writing</h3></div>
-<div class="card"><h3>Script Creation</h3></div>
-<div class="card"><h3>App Testing</h3></div>
-<div class="card"><h3>Website Testing</h3></div>
-<div class="card"><h3>Data Entry</h3></div>
-<div class="card"><h3>Graphic Design</h3></div>
-<div class="card"><h3>Video Editing</h3></div>
-<div class="card"><h3>Translation Services</h3></div>
-<div class="card"><h3>Online Tutoring</h3></div>
-<div class="card"><h3>Voice-over Services</h3></div>
-<div class="card"><h3>Photography</h3></div>
-<div class="card"><h3>Affiliate Marketing</h3></div>
-<div class="card"><h3>Ecommerce</h3></div>
+<div class="activity">Online Surveys</div>
+<div class="activity">Watching YouTube Videos</div>
+<div class="activity">Article Writing</div>
+<div class="activity">Blog Writing</div>
+<div class="activity">Story Writing</div>
+<div class="activity">Script Creation</div>
+<div class="activity">App Testing</div>
+<div class="activity">Website Testing</div>
+<div class="activity">Data Entry</div>
+<div class="activity">Graphic Design</div>
+<div class="activity">Video Editing</div>
+<div class="activity">Translation Services</div>
+<div class="activity">Online Tutoring</div>
+<div class="activity">Voice-over Services</div>
+<div class="activity">Photography</div>
+<div class="activity">Affiliate Marketing</div>
+<div class="activity">Ecommerce</div>
 </div>
-<div class="notice">No earnings are guaranteed. Rewards will only be credited for eligible work that has been reviewed and approved under published company rules.</div>
+<div class="notice">No earnings are guaranteed. Rewards require eligible work that has been reviewed and approved under company rules.</div>
 </div>
 </section>
 
@@ -153,20 +145,11 @@ footer{text-align:center;padding:25px;background:#151515;color:#aaa}
 <div class="wrap">
 <h2>REFERRAL CENTRE</h2>
 <div class="grid">
-<div class="card">
-<h3>Direct Referrals</h3>
-<p>Proposed commission: KSh 200 per approved qualifying direct referral, subject to final programme rules.</p>
+<div class="card"><h3>Direct Referrals</h3><p>Proposed commission: KSh 200 per approved qualifying direct referral, subject to programme rules.</p></div>
+<div class="card"><h3>Referral Records</h3><p>Verified referral records and commission history will be shown in the member dashboard once connected.</p></div>
+<div class="card"><h3>Referral Training</h3><p>Learn ethical prospecting, clear communication and respectful follow-up.</p></div>
 </div>
-<div class="card">
-<h3>Referral Records</h3>
-<p>Members will be able to view verified referrals and commission history.</p>
-</div>
-<div class="card">
-<h3>Referral Training</h3>
-<p>Learn ethical prospecting, clear communication and respectful follow-up.</p>
-</div>
-</div>
-<div class="notice">Referral tracking and commission payments are not active yet. Commissions must follow verified qualifying business activity and approved company rules, not recruitment alone.</div>
+<div class="notice">Referral commissions are not active until the company verifies qualifying activity and approves the programme.</div>
 </div>
 </section>
 
@@ -187,5 +170,182 @@ footer{text-align:center;padding:25px;background:#151515;color:#aaa}
 <p class="small">Building a cleaner future. Growing with purpose.</p>
 </footer>
 
+<script>
+const SUPABASE_URL = "https://nmlzgsyxubqtaimqbjkt.supabase.co";
+const SUPABASE_KEY = "sb_publishable_kMweYMWUmGnXGT0omiTE2g_DCImCpFW";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const message = document.getElementById("message");
+const authCard = document.getElementById("authCard");
+const dashboard = document.getElementById("dashboard");
+
+function showMessage(text) {
+  message.textContent = text;
+}
+
+function setLoggedIn(user) {
+  authCard.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  document.getElementById("welcome").textContent =
+    "Welcome, " + (user.user_metadata?.full_name || "Member");
+  document.getElementById("accountEmail").textContent = user.email || "";
+}
+
+function setLoggedOut() {
+  authCard.classList.remove("hidden");
+  dashboard.classList.add("hidden");
+  document.getElementById("profileStatus").textContent =
+    "Sign in to view your member record.";
+}
+
+async function signUp() {
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!fullName || !email || password.length < 6) {
+    showMessage("Enter your full name, a valid email and a password of at least 6 characters.");
+    return;
+  }
+
+  showMessage("Creating your account...");
+
+  const { data, error } = await db.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name: fullName },
+      emailRedirectTo: window.location.origin
+    }
+  });
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  if (data.session && data.user) {
+    await loadMember(data.user);
+    showMessage("Your account has been created. Your member record will be checked.");
+  } else {
+    showMessage("Registration received. Check your email for the confirmation link, then sign in.");
+  }
+}
+
+async function signIn() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    showMessage("Enter your email and password.");
+    return;
+  }
+
+  showMessage("Signing in...");
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  await loadMember(data.user);
+  showMessage("You are signed in.");
+}
+
+async function resetPassword() {
+  const email = document.getElementById("email").value.trim();
+
+  if (!email) {
+    showMessage("Enter your email address first.");
+    return;
+  }
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin
+  });
+
+  showMessage(error ? error.message : "If the email is registered, a password reset link has been sent.");
+}
+
+async function loadMember(user) {
+  setLoggedIn(user);
+
+  const status = document.getElementById("profileStatus");
+  const details = document.getElementById("profileDetails");
+
+  status.textContent = "Checking your existing member record...";
+  details.textContent = "";
+
+  const { data, error } = await db
+    .from("members")
+    .select("*")
+    .eq("auth_user_id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    status.textContent =
+      "You are signed in, but your member record could not be loaded. Database access needs checking.";
+    console.error("Member record error:", error);
+    return;
+  }
+
+  if (!data) {
+    status.textContent =
+      "Your login works, but no linked member record was found yet. Your existing member registration setup must be connected.";
+    return;
+  }
+
+  status.textContent = "Member record found.";
+  details.textContent =
+    "Name: " + (data.full_name || user.user_metadata?.full_name || "Member") +
+    " | Account role: " + (data.role || "Member") +
+    " | Approval: " + (data.admin_status || data.status || "Pending verification");
+}
+
+async function signOut() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  setLoggedOut();
+  showMessage("You have signed out.");
+}
+
+db.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    showMessage("Enter your new password after opening the password recovery link.");
+  }
+
+  if (session?.user) {
+    loadMember(session.user);
+  } else {
+    setLoggedOut();
+  }
+});
+
+(async function startApp() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    showMessage("Could not check your login session: " + error.message);
+    return;
+  }
+
+  if (data.session?.user) {
+    await loadMember(data.session.user);
+  } else {
+    setLoggedOut();
+  }
+})();
+</script>
 </body>
 </html>
