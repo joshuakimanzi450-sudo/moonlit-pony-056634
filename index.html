@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#080808">
 <title>THE GOLDEN FIVE COMPANY LIMITED</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif;line-height:1.6}
@@ -21,20 +20,26 @@ nav a:hover{color:#e1bd67}
 section{text-align:center;padding:40px 15px;scroll-margin-top:15px}
 .wrap{max-width:1050px;margin:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;text-align:left}
-.card{background:#171717;padding:22px;border:1px solid #80662e;border-radius:8px}
+.card{background:#171717;padding:22px;border:1px solid #80662e;border-radius:8px;overflow-wrap:anywhere}
 .card p{color:#ccc}
 .btn,button{display:inline-block;background:#d6ad55;color:#080808;padding:12px 18px;text-decoration:none;font-weight:bold;border:0;border-radius:4px;margin:6px;cursor:pointer}
 .secondary{background:transparent;color:#e1bd67;border:1px solid #d6ad55}
-input,select{width:100%;padding:13px;margin:7px 0;background:#080808;color:white;border:1px solid #80662e;border-radius:4px}
+.danger{background:#8e2929;color:white}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;background:#080808;color:white;border:1px solid #80662e;border-radius:4px}
 .notice{background:#211b0e;border:1px solid #80662e;padding:15px;border-radius:6px;color:#f1dfb7;margin:15px auto}
 .small{font-size:13px;color:#aaa}
 .hidden{display:none!important}
 #message{white-space:pre-wrap;color:#e1bd67;margin:12px 0}
 .activity{padding:12px;background:#171717;border:1px solid #80662e;border-radius:5px}
-.admin-section{background:#111;border:1px solid #d6ad55;border-radius:8px;padding:18px;margin:18px 0;text-align:left}
+.record{background:#101010;border:1px solid #594722;border-radius:6px;padding:14px;margin:10px 0}
+.record p{margin:5px 0}
+.record button{font-size:13px;padding:9px 12px}
+.status{color:#e1bd67;font-weight:bold}
+.admin-section{margin-top:25px;text-align:left}
+.admin-section h3{text-align:left;border-bottom:1px solid #80662e;padding-bottom:8px}
+.empty{color:#aaa;font-style:italic}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -54,7 +59,6 @@ input,select{width:100%;padding:13px;margin:7px 0;background:#080808;color:white
 </nav>
 
 <main>
-
 <div class="hero" id="home">
 <p>WELCOME TO</p>
 <h1>THE GOLDEN FIVE COMPANY LIMITED</h1>
@@ -78,18 +82,9 @@ input,select{width:100%;padding:13px;margin:7px 0;background:#080808;color:white
 <div class="wrap">
 <h2>OUR BUSINESS</h2>
 <div class="grid">
-<div class="card">
-<h3>Cleaning Supplies</h3>
-<p>Providing cleaning and hygiene products for everyday needs.</p>
-</div>
-<div class="card">
-<h3>Customer Service</h3>
-<p>Professional service and lasting customer relationships.</p>
-</div>
-<div class="card">
-<h3>Responsible Growth</h3>
-<p>Building a sustainable company through trust and accountability.</p>
-</div>
+<div class="card"><h3>Cleaning Supplies</h3><p>Providing cleaning and hygiene products for everyday needs.</p></div>
+<div class="card"><h3>Customer Service</h3><p>Professional service and lasting customer relationships.</p></div>
+<div class="card"><h3>Responsible Growth</h3><p>Building a sustainable company through trust and accountability.</p></div>
 </div>
 </div>
 </section>
@@ -100,116 +95,76 @@ input,select{width:100%;padding:13px;margin:7px 0;background:#080808;color:white
 <p>Register or sign in to access your personal account.</p>
 
 <div class="grid">
-
 <div class="card" id="authCard">
-<h3 id="formTitle">Create a member account</h3>
-
+<h3>Create a member account</h3>
 <div id="registerFields">
 <input id="fullName" type="text" placeholder="Your full name" autocomplete="name">
 </div>
-
 <input id="email" type="email" placeholder="Email address" autocomplete="email">
-
 <input id="password" type="password" placeholder="Password (at least 6 characters)" autocomplete="new-password">
-
 <button id="signupBtn" onclick="signUp()">Create account</button>
-
 <button id="loginBtn" class="secondary" onclick="signIn()">Sign in</button>
-
 <button class="secondary" onclick="resetPassword()">Forgot password?</button>
-
 <p class="small">By registering, you agree to follow the company's published membership rules.</p>
 </div>
 
 <div class="card hidden" id="dashboard">
-
 <h3>My Member Dashboard</h3>
-
 <p id="welcome"></p>
 <p id="accountEmail" class="small"></p>
-
 <div class="notice" id="profileStatus">Checking your member record...</div>
-
 <p id="profileDetails"></p>
 
-<!-- CEO ADMINISTRATION PANEL -->
-
-<div id="ceoPanel" class="hidden">
-
-<hr>
-
-<h2>CEO ADMINISTRATION</h2>
-
-<div class="notice">
-Welcome, CHIEFTAJIRI. This is your company management centre.
-</div>
-
-<div class="admin-section">
-<h3>1. Member Applications</h3>
-<p>Review new member applications and manage approval status.</p>
-
-<div id="pendingMembers">
-Member applications will appear here.
-</div>
-</div>
-
-<div class="admin-section">
-<h3>2. Member Management</h3>
-<p>Manage registered members and their account status.</p>
-
-<div id="allMembers">
-Member records will appear here.
-</div>
-</div>
-
-<div class="admin-section">
-<h3>3. Referral Management</h3>
-<p>Review qualifying referrals and proposed KSh 200 commissions.</p>
-
-<div id="referralManagement">
-Referral records will appear here.
-</div>
-</div>
-
-<div class="admin-section">
-<h3>4. Withdrawal Management</h3>
-<p>Review member withdrawal requests. Minimum withdrawal: KSh 500.</p>
-
-<div id="withdrawalManagement">
-Withdrawal records will appear here.
-</div>
-</div>
-
-<div class="admin-section">
-<h3>5. Company Administration</h3>
-<p>CEO management centre for Golden Five operations.</p>
-<p class="small">Approval, payment verification and transaction controls will be connected in the next development steps.</p>
-</div>
-
+<div id="memberExtras" class="hidden">
+<h3>My Account Information</h3>
+<p id="memberType"></p>
+<p id="memberReferralCode"></p>
 </div>
 
 <button onclick="signOut()">Sign out</button>
-
 </div>
-
 </div>
 
 <div id="message" role="status" aria-live="polite"></div>
 
-<div class="notice">
-Member applications may require CEO approval. Account registration does not guarantee earnings or approval.
+<!-- CEO PANEL: only shown after the server confirms administrator access -->
+<div class="card hidden" id="ceoPanel" style="margin-top:25px;text-align:left">
+<h2>CEO ADMINISTRATION PANEL</h2>
+<p class="small">Company management area. Access is checked using the Supabase administrator function.</p>
+<div class="notice" id="adminStatus">Checking administrator access...</div>
+<button onclick="refreshAdminData()">Refresh management records</button>
+
+<div class="admin-section">
+<h3>Pending Member Applications</h3>
+<div id="pendingMembers"><p class="empty">Loading...</p></div>
 </div>
 
+<div class="admin-section">
+<h3>All Members</h3>
+<div id="allMembers"><p class="empty">Loading...</p></div>
+</div>
+
+<div class="admin-section">
+<h3>Referral Records</h3>
+<p class="small">Review referral records. Approving a referral record does not itself create or pay a commission.</p>
+<div id="referralManagement"><p class="empty">Loading...</p></div>
+</div>
+
+<div class="admin-section">
+<h3>Withdrawal Requests</h3>
+<p class="small">Only mark a withdrawal as paid after you have actually sent the payment and confirmed the transaction.</p>
+<div id="withdrawalManagement"><p class="empty">Loading...</p></div>
+</div>
+</div>
+
+<div class="notice">Member applications may require CEO approval. Account registration does not guarantee earnings or approval.</div>
 </div>
 </section>
 
 <section id="activities">
 <div class="wrap">
-
 <h2>ACTIVITY CATEGORIES</h2>
-
 <p class="small">Activities become available when genuine tasks and reward budgets are approved.</p>
-
 <div class="grid">
 <div class="activity">Online Surveys</div>
 <div class="activity">Watching YouTube Videos</div>
@@ -229,58 +184,31 @@ Member applications may require CEO approval. Account registration does not guar
 <div class="activity">Affiliate Marketing</div>
 <div class="activity">Ecommerce</div>
 </div>
-
-<div class="notice">
-No earnings are guaranteed. Rewards require eligible work that has been reviewed and approved under company rules.
-</div>
-
+<div class="notice">No earnings are guaranteed. Rewards require eligible work that has been reviewed and approved under company rules.</div>
 </div>
 </section>
 
 <section id="referrals">
 <div class="wrap">
-
 <h2>REFERRAL CENTRE</h2>
-
 <div class="grid">
-
-<div class="card">
-<h3>Direct Referrals</h3>
-<p>Proposed commission: KSh 200 per approved qualifying direct referral, subject to programme rules.</p>
+<div class="card"><h3>Direct Referrals</h3><p>Proposed commission: KSh 200 per approved qualifying direct referral, subject to programme rules.</p></div>
+<div class="card"><h3>Referral Records</h3><p>Verified referral records and commission history will be shown in the member dashboard once connected.</p></div>
+<div class="card"><h3>Referral Training</h3><p>Learn ethical prospecting, clear communication and respectful follow-up.</p></div>
 </div>
-
-<div class="card">
-<h3>Referral Records</h3>
-<p>Verified referral records and commission history will be shown in the member dashboard once connected.</p>
-</div>
-
-<div class="card">
-<h3>Referral Training</h3>
-<p>Learn ethical prospecting, clear communication and respectful follow-up.</p>
-</div>
-
-</div>
-
-<div class="notice">
-Referral commissions are not active until the company verifies qualifying activity and approves the programme.
-</div>
-
+<div class="notice">Referral commissions are not active until the company verifies qualifying activity and approves the programme.</div>
 </div>
 </section>
 
 <section id="contact">
 <div class="wrap">
-
 <h2>CONTACT US</h2>
-
 <div class="card">
 <p>Email: goldenfivecompany15@gmail.com</p>
 <a class="btn" href="mailto:goldenfivecompany15@gmail.com">EMAIL OUR COMPANY</a>
 </div>
-
 </div>
 </section>
-
 </main>
 
 <footer>
@@ -290,9 +218,7 @@ Referral commissions are not active until the company verifies qualifying activi
 </footer>
 
 <script>
-
 const SUPABASE_URL = "https://nmlzgsyxubqtaimqbjkt.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_kMweYMWUmGnXGT0omiTE2g_DCImCpFW";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -302,34 +228,68 @@ const authCard = document.getElementById("authCard");
 const dashboard = document.getElementById("dashboard");
 const ceoPanel = document.getElementById("ceoPanel");
 
+let currentUser = null;
+let isCEOAdmin = false;
+
 function showMessage(text) {
   message.textContent = text;
 }
 
-function setLoggedIn(user) {
+function makeRecord(container, title, lines, buttons = []) {
+  const box = document.createElement("div");
+  box.className = "record";
 
+  const heading = document.createElement("strong");
+  heading.textContent = title;
+  box.appendChild(heading);
+
+  lines.forEach(line => {
+    const p = document.createElement("p");
+    p.textContent = line;
+    box.appendChild(p);
+  });
+
+  buttons.forEach(item => {
+    const button = document.createElement("button");
+    button.textContent = item.label;
+    if (item.danger) button.className = "danger";
+    button.addEventListener("click", item.action);
+    box.appendChild(button);
+  });
+
+  container.appendChild(box);
+}
+
+function showEmpty(container, text) {
+  container.replaceChildren();
+  const p = document.createElement("p");
+  p.className = "empty";
+  p.textContent = text;
+  container.appendChild(p);
+}
+
+function setLoggedIn(user) {
+  currentUser = user;
   authCard.classList.add("hidden");
   dashboard.classList.remove("hidden");
-
   document.getElementById("welcome").textContent =
     "Welcome, " + (user.user_metadata?.full_name || "Member");
-
-  document.getElementById("accountEmail").textContent =
-    user.email || "";
+  document.getElementById("accountEmail").textContent = user.email || "";
 }
 
 function setLoggedOut() {
-
+  currentUser = null;
+  isCEOAdmin = false;
   authCard.classList.remove("hidden");
   dashboard.classList.add("hidden");
   ceoPanel.classList.add("hidden");
-
   document.getElementById("profileStatus").textContent =
     "Sign in to view your member record.";
+  document.getElementById("profileDetails").textContent = "";
+  document.getElementById("memberExtras").classList.add("hidden");
 }
 
 async function signUp() {
-
   const fullName = document.getElementById("fullName").value.trim();
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
@@ -342,15 +302,12 @@ async function signUp() {
   showMessage("Creating your account...");
 
   const { data, error } = await db.auth.signUp({
-
     email,
     password,
-
     options: {
       data: { full_name: fullName },
       emailRedirectTo: window.location.origin
     }
-
   });
 
   if (error) {
@@ -367,7 +324,6 @@ async function signUp() {
 }
 
 async function signIn() {
-
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
@@ -393,7 +349,6 @@ async function signIn() {
 }
 
 async function resetPassword() {
-
   const email = document.getElementById("email").value.trim();
 
   if (!email) {
@@ -405,127 +360,44 @@ async function resetPassword() {
     redirectTo: window.location.origin
   });
 
-  showMessage(
-    error
-      ? error.message
-      : "If the email is registered, a password reset link has been sent."
-  );
+  showMessage(error ? error.message : "If the email is registered, a password reset link has been sent.");
+}
+
+async function checkCEOAccess() {
+  ceoPanel.classList.add("hidden");
+  isCEOAdmin = false;
+
+  if (!currentUser) return false;
+
+  const { data, error } = await db.rpc("is_company_admin");
+
+  if (error) {
+    console.error("CEO access check failed:", error);
+    document.getElementById("adminStatus").textContent =
+      "Administrator access could not be checked. Please check the Supabase function permissions.";
+    return false;
+  }
+
+  if (data !== true) return false;
+
+  isCEOAdmin = true;
+  ceoPanel.classList.remove("hidden");
+  document.getElementById("adminStatus").textContent =
+    "Administrator access confirmed. Welcome to the CEO management area.";
+
+  await refreshAdminData();
+  return true;
 }
 
 async function loadMember(user) {
-
   setLoggedIn(user);
-
-  ceoPanel.classList.add("hidden");
 
   const status = document.getElementById("profileStatus");
   const details = document.getElementById("profileDetails");
 
   status.textContent = "Checking your existing member record...";
   details.textContent = "";
-
-  const { data, error } = await db
-    .from("members")
-    .select("*")
-    .eq("auth_user_id", user.id)
-    .maybeSingle();
-
-  if (error) {
-
-    status.textContent =
-      "You are signed in, but your member record could not be loaded. Database access needs checking.";
-
-    console.error("Member record error:", error);
-    return;
-  }
-
-  if (!data) {
-
-    status.textContent =
-      "Your login works, but no linked member record was found yet.";
-
-    return;
-  }
-
-  status.textContent = "Member record found.";
-
-  details.textContent =
-    "Name: " + (data.full_name || user.user_metadata?.full_name || "Member") +
-    " | Account role: " + (data.role || "Member") +
-    " | Approval: " + (data.approval_status || "Pending verification") +
-    " | Payment: " + (data.registration_payment_status || "Not verified");
-
-  // Verify CEO access using the existing secure database function.
-  // Never rely on the member's displayed role alone.
-
-  const { data: isAdmin, error: adminError } =
-    await db.rpc("is_company_admin");
-
-  if (!adminError && isAdmin === true) {
-
-    ceoPanel.classList.remove("hidden");
-
-    showMessage("CEO authorization verified. Welcome to your administration dashboard.");
-
-  } else {
-
-    ceoPanel.classList.add("hidden");
-
-    if (adminError) {
-      console.error("CEO authorization check:", adminError);
-    }
-  }
-}
-
-async function signOut() {
-
-  const { error } = await db.auth.signOut();
-
-  if (error) {
-    showMessage(error.message);
-    return;
-  }
-
-  setLoggedOut();
-  showMessage("You have signed out.");
-}
-
-db.auth.onAuthStateChange((event, session) => {
-
-  if (event === "PASSWORD_RECOVERY") {
-    showMessage("Enter your new password after opening the password recovery link.");
-  }
-
-  if (session?.user) {
-    loadMember(session.user);
-  } else {
-    setLoggedOut();
-  }
-
-});
-
-(async function startApp() {
-
-  const { data, error } = await db.auth.getSession();
-
-  if (error) {
-    showMessage("Could not check your login session: " + error.message);
-    return;
-  }
-
-  if (data.session?.user) {
-    await loadMember(data.session.user);
-  } else {
-    setLoggedOut();
-  }
-
-})();
-
-</script>
-
-</body>
-</html>
-.textContent = "";
+  document.getElementById("memberExtras").classList.add("hidden");
 
   const { data, error } = await db
     .from("members")
@@ -537,60 +409,224 @@ db.auth.onAuthStateChange((event, session) => {
     status.textContent =
       "You are signed in, but your member record could not be loaded. Database access needs checking.";
     console.error("Member record error:", error);
+    await checkCEOAccess();
     return;
   }
 
   if (!data) {
     status.textContent =
       "Your login works, but no linked member record was found yet. Your existing member registration setup must be connected.";
+    await checkCEOAccess();
     return;
   }
 
-  status.textContent = "Member record found.";
+  const approval = data.approval_status || "pending";
+  status.textContent = "Member record found. Application status: " + approval;
+
   details.textContent =
     "Name: " + (data.full_name || user.user_metadata?.full_name || "Member") +
     " | Account role: " + (data.role || "Member") +
-    " | Approval: " + (data.admin_status || data.status || "Pending verification");
+    " | Approval: " + approval;
+
+  document.getElementById("memberType").textContent =
+    "Member type: " + (data.member_type || "Not specified");
+
+  document.getElementById("memberReferralCode").textContent =
+    "Referral code: " + (data.referral_code || "Not yet assigned");
+
+  document.getElementById("memberExtras").classList.remove("hidden");
+
+  await checkCEOAccess();
 }
 
-async function signOut() {
-  const { error } = await db.auth.signOut();
-
-  if (error) {
-    showMessage(error.message);
+async function refreshAdminData() {
+  if (!currentUser || !isCEOAdmin) {
+    showMessage("CEO administrator access is required.");
     return;
   }
 
-  setLoggedOut();
-  showMessage("You have signed out.");
+  document.getElementById("adminStatus").textContent =
+    "Loading management records...";
+
+  await Promise.all([
+    loadPendingMembers(),
+    loadAllMembers(),
+    loadReferrals(),
+    loadWithdrawals()
+  ]);
+
+  document.getElementById("adminStatus").textContent =
+    "Management records refreshed.";
 }
 
-db.auth.onAuthStateChange((event, session) => {
-  if (event === "PASSWORD_RECOVERY") {
-    showMessage("Enter your new password after opening the password recovery link.");
-  }
+async function loadPendingMembers() {
+  const container = document.getElementById("pendingMembers");
+  showEmpty(container, "Loading pending applications...");
 
-  if (session?.user) {
-    loadMember(session.user);
-  } else {
-    setLoggedOut();
-  }
-});
-
-(async function startApp() {
-  const { data, error } = await db.auth.getSession();
+  const { data, error } = await db
+    .from("members")
+    .select("*")
+    .eq("approval_status", "pending")
+    .order("created_at", { ascending: false });
 
   if (error) {
-    showMessage("Could not check your login session: " + error.message);
+    showEmpty(container, "Could not load pending members: " + error.message);
     return;
   }
 
-  if (data.session?.user) {
-    await loadMember(data.session.user);
-  } else {
-    setLoggedOut();
+  container.replaceChildren();
+
+  if (!data || data.length === 0) {
+    showEmpty(container, "There are no pending member applications.");
+    return;
   }
-})();
-</script>
-</body>
-</html>
+
+  data.forEach(member => {
+    makeRecord(
+      container,
+      member.full_name || "Unnamed member",
+      [
+        "Email: " + (member.email || "Not provided"),
+        "Phone: " + (member.phone || "Not provided"),
+        "Member ID: " + member.id,
+        "Payment status: " + (member.registration_payment_status || "Not recorded"),
+        "Application: " + (member.approval_status || "pending")
+      ],
+      [
+        {
+          label: "Approve member",
+          action: () => updateMemberApproval(member, "approved")
+        },
+        {
+          label: "Reject member",
+          danger: true,
+          action: () => updateMemberApproval(member, "rejected")
+        }
+      ]
+    );
+  });
+}
+
+async function updateMemberApproval(member, newStatus) {
+  if (!isCEOAdmin || !currentUser) {
+    showMessage("Administrator access required.");
+    return;
+  }
+
+  let reason = null;
+
+  if (newStatus === "rejected") {
+    reason = prompt("Optional: Enter the reason for rejecting this application.");
+    if (reason === null) return;
+  } else {
+    if (!confirm("Approve " + (member.full_name || "this member") + "?")) return;
+  }
+
+  const changes = {
+    approval_status: newStatus,
+    approved_at: newStatus === "approved" ? new Date().toISOString() : null,
+    approved_by: newStatus === "approved" ? currentUser.id : null,
+    rejection_reason: newStatus === "rejected" ? (reason || "") : null
+  };
+
+  const { error } = await db
+    .from("members")
+    .update(changes)
+    .eq("id", member.id);
+
+  if (error) {
+    showMessage("Could not update member: " + error.message);
+    return;
+  }
+
+  showMessage("Member application updated: " + newStatus + ".");
+  await loadPendingMembers();
+  await loadAllMembers();
+}
+
+async function loadAllMembers() {
+  const container = document.getElementById("allMembers");
+  showEmpty(container, "Loading members...");
+
+  const { data, error } = await db
+    .from("members")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(100);
+
+  if (error) {
+    showEmpty(container, "Could not load members: " + error.message);
+    return;
+  }
+
+  container.replaceChildren();
+
+  if (!data || data.length === 0) {
+    showEmpty(container, "No member records found.");
+    return;
+  }
+
+  data.forEach(member => {
+    makeRecord(
+      container,
+      member.full_name || "Unnamed member",
+      [
+        "Email: " + (member.email || "Not provided"),
+        "Role: " + (member.role || "Member"),
+        "Approval: " + (member.approval_status || "Not recorded"),
+        "Payment: " + (member.registration_payment_status || "Not recorded"),
+        "Member ID: " + member.id
+      ]
+    );
+  });
+}
+
+async function loadReferrals() {
+  const container = document.getElementById("referralManagement");
+  showEmpty(container, "Loading referral records...");
+
+  const { data, error } = await db
+    .from("referrals")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(100);
+
+  if (error) {
+    showEmpty(container, "Could not load referrals: " + error.message);
+    return;
+  }
+
+  container.replaceChildren();
+
+  if (!data || data.length === 0) {
+    showEmpty(container, "No referral records found.");
+    return;
+  }
+
+  data.forEach(referral => {
+    const buttons = [];
+
+    if (referral.status !== "approved") {
+      buttons.push({
+        label: "Approve referral record",
+        action: () => updateReferralStatus(referral, "approved")
+      });
+    }
+
+    if (referral.status !== "rejected") {
+      buttons.push({
+        label: "Reject referral record",
+        danger: true,
+        action: () => updateReferralStatus(referral, "rejected")
+      });
+    }
+
+    makeRecord(
+      container,
+      "Referral record",
+      [
+        "Referral ID: " + referral.id,
+        "Referrer ID: " + referral.referrer_id,
+        "Referred member ID: " + referral.referred_member_id,
+        "Commission recorded: KSh " + (referral.commission ?? 0),
+ 
