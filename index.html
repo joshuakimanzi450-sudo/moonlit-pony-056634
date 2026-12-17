@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#080808">
 <title>THE GOLDEN FIVE COMPANY LIMITED</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif;line-height:1.6}
@@ -30,8 +31,10 @@ input,select{width:100%;padding:13px;margin:7px 0;background:#080808;color:white
 .hidden{display:none!important}
 #message{white-space:pre-wrap;color:#e1bd67;margin:12px 0}
 .activity{padding:12px;background:#171717;border:1px solid #80662e;border-radius:5px}
+.admin-section{background:#111;border:1px solid #d6ad55;border-radius:8px;padding:18px;margin:18px 0;text-align:left}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -51,6 +54,7 @@ input,select{width:100%;padding:13px;margin:7px 0;background:#080808;color:white
 </nav>
 
 <main>
+
 <div class="hero" id="home">
 <p>WELCOME TO</p>
 <h1>THE GOLDEN FIVE COMPANY LIMITED</h1>
@@ -74,9 +78,18 @@ input,select{width:100%;padding:13px;margin:7px 0;background:#080808;color:white
 <div class="wrap">
 <h2>OUR BUSINESS</h2>
 <div class="grid">
-<div class="card"><h3>Cleaning Supplies</h3><p>Providing cleaning and hygiene products for everyday needs.</p></div>
-<div class="card"><h3>Customer Service</h3><p>Professional service and lasting customer relationships.</p></div>
-<div class="card"><h3>Responsible Growth</h3><p>Building a sustainable company through trust and accountability.</p></div>
+<div class="card">
+<h3>Cleaning Supplies</h3>
+<p>Providing cleaning and hygiene products for everyday needs.</p>
+</div>
+<div class="card">
+<h3>Customer Service</h3>
+<p>Professional service and lasting customer relationships.</p>
+</div>
+<div class="card">
+<h3>Responsible Growth</h3>
+<p>Building a sustainable company through trust and accountability.</p>
+</div>
 </div>
 </div>
 </section>
@@ -87,37 +100,116 @@ input,select{width:100%;padding:13px;margin:7px 0;background:#080808;color:white
 <p>Register or sign in to access your personal account.</p>
 
 <div class="grid">
+
 <div class="card" id="authCard">
 <h3 id="formTitle">Create a member account</h3>
+
 <div id="registerFields">
 <input id="fullName" type="text" placeholder="Your full name" autocomplete="name">
 </div>
+
 <input id="email" type="email" placeholder="Email address" autocomplete="email">
+
 <input id="password" type="password" placeholder="Password (at least 6 characters)" autocomplete="new-password">
+
 <button id="signupBtn" onclick="signUp()">Create account</button>
+
 <button id="loginBtn" class="secondary" onclick="signIn()">Sign in</button>
+
 <button class="secondary" onclick="resetPassword()">Forgot password?</button>
+
 <p class="small">By registering, you agree to follow the company's published membership rules.</p>
 </div>
 
 <div class="card hidden" id="dashboard">
+
 <h3>My Member Dashboard</h3>
+
 <p id="welcome"></p>
 <p id="accountEmail" class="small"></p>
+
 <div class="notice" id="profileStatus">Checking your member record...</div>
+
 <p id="profileDetails"></p>
+
+<!-- CEO ADMINISTRATION PANEL -->
+
+<div id="ceoPanel" class="hidden">
+
+<hr>
+
+<h2>CEO ADMINISTRATION</h2>
+
+<div class="notice">
+Welcome, CHIEFTAJIRI. This is your company management centre.
+</div>
+
+<div class="admin-section">
+<h3>1. Member Applications</h3>
+<p>Review new member applications and manage approval status.</p>
+
+<div id="pendingMembers">
+Member applications will appear here.
+</div>
+</div>
+
+<div class="admin-section">
+<h3>2. Member Management</h3>
+<p>Manage registered members and their account status.</p>
+
+<div id="allMembers">
+Member records will appear here.
+</div>
+</div>
+
+<div class="admin-section">
+<h3>3. Referral Management</h3>
+<p>Review qualifying referrals and proposed KSh 200 commissions.</p>
+
+<div id="referralManagement">
+Referral records will appear here.
+</div>
+</div>
+
+<div class="admin-section">
+<h3>4. Withdrawal Management</h3>
+<p>Review member withdrawal requests. Minimum withdrawal: KSh 500.</p>
+
+<div id="withdrawalManagement">
+Withdrawal records will appear here.
+</div>
+</div>
+
+<div class="admin-section">
+<h3>5. Company Administration</h3>
+<p>CEO management centre for Golden Five operations.</p>
+<p class="small">Approval, payment verification and transaction controls will be connected in the next development steps.</p>
+</div>
+
+</div>
+
 <button onclick="signOut()">Sign out</button>
+
 </div>
+
 </div>
+
 <div id="message" role="status" aria-live="polite"></div>
-<div class="notice">Member applications may require CEO approval. Account registration does not guarantee earnings or approval.</div>
+
+<div class="notice">
+Member applications may require CEO approval. Account registration does not guarantee earnings or approval.
+</div>
+
 </div>
 </section>
 
 <section id="activities">
 <div class="wrap">
+
 <h2>ACTIVITY CATEGORIES</h2>
+
 <p class="small">Activities become available when genuine tasks and reward budgets are approved.</p>
+
 <div class="grid">
 <div class="activity">Online Surveys</div>
 <div class="activity">Watching YouTube Videos</div>
@@ -137,31 +229,58 @@ input,select{width:100%;padding:13px;margin:7px 0;background:#080808;color:white
 <div class="activity">Affiliate Marketing</div>
 <div class="activity">Ecommerce</div>
 </div>
-<div class="notice">No earnings are guaranteed. Rewards require eligible work that has been reviewed and approved under company rules.</div>
+
+<div class="notice">
+No earnings are guaranteed. Rewards require eligible work that has been reviewed and approved under company rules.
+</div>
+
 </div>
 </section>
 
 <section id="referrals">
 <div class="wrap">
+
 <h2>REFERRAL CENTRE</h2>
+
 <div class="grid">
-<div class="card"><h3>Direct Referrals</h3><p>Proposed commission: KSh 200 per approved qualifying direct referral, subject to programme rules.</p></div>
-<div class="card"><h3>Referral Records</h3><p>Verified referral records and commission history will be shown in the member dashboard once connected.</p></div>
-<div class="card"><h3>Referral Training</h3><p>Learn ethical prospecting, clear communication and respectful follow-up.</p></div>
+
+<div class="card">
+<h3>Direct Referrals</h3>
+<p>Proposed commission: KSh 200 per approved qualifying direct referral, subject to programme rules.</p>
 </div>
-<div class="notice">Referral commissions are not active until the company verifies qualifying activity and approves the programme.</div>
+
+<div class="card">
+<h3>Referral Records</h3>
+<p>Verified referral records and commission history will be shown in the member dashboard once connected.</p>
+</div>
+
+<div class="card">
+<h3>Referral Training</h3>
+<p>Learn ethical prospecting, clear communication and respectful follow-up.</p>
+</div>
+
+</div>
+
+<div class="notice">
+Referral commissions are not active until the company verifies qualifying activity and approves the programme.
+</div>
+
 </div>
 </section>
 
 <section id="contact">
 <div class="wrap">
+
 <h2>CONTACT US</h2>
+
 <div class="card">
 <p>Email: goldenfivecompany15@gmail.com</p>
 <a class="btn" href="mailto:goldenfivecompany15@gmail.com">EMAIL OUR COMPANY</a>
 </div>
+
 </div>
 </section>
+
 </main>
 
 <footer>
@@ -171,7 +290,9 @@ input,select{width:100%;padding:13px;margin:7px 0;background:#080808;color:white
 </footer>
 
 <script>
+
 const SUPABASE_URL = "https://nmlzgsyxubqtaimqbjkt.supabase.co";
+
 const SUPABASE_KEY = "sb_publishable_kMweYMWUmGnXGT0omiTE2g_DCImCpFW";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -179,27 +300,36 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const message = document.getElementById("message");
 const authCard = document.getElementById("authCard");
 const dashboard = document.getElementById("dashboard");
+const ceoPanel = document.getElementById("ceoPanel");
 
 function showMessage(text) {
   message.textContent = text;
 }
 
 function setLoggedIn(user) {
+
   authCard.classList.add("hidden");
   dashboard.classList.remove("hidden");
+
   document.getElementById("welcome").textContent =
     "Welcome, " + (user.user_metadata?.full_name || "Member");
-  document.getElementById("accountEmail").textContent = user.email || "";
+
+  document.getElementById("accountEmail").textContent =
+    user.email || "";
 }
 
 function setLoggedOut() {
+
   authCard.classList.remove("hidden");
   dashboard.classList.add("hidden");
+  ceoPanel.classList.add("hidden");
+
   document.getElementById("profileStatus").textContent =
     "Sign in to view your member record.";
 }
 
 async function signUp() {
+
   const fullName = document.getElementById("fullName").value.trim();
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
@@ -212,12 +342,15 @@ async function signUp() {
   showMessage("Creating your account...");
 
   const { data, error } = await db.auth.signUp({
+
     email,
     password,
+
     options: {
       data: { full_name: fullName },
       emailRedirectTo: window.location.origin
     }
+
   });
 
   if (error) {
@@ -234,6 +367,7 @@ async function signUp() {
 }
 
 async function signIn() {
+
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
@@ -259,6 +393,7 @@ async function signIn() {
 }
 
 async function resetPassword() {
+
   const email = document.getElementById("email").value.trim();
 
   if (!email) {
@@ -270,17 +405,127 @@ async function resetPassword() {
     redirectTo: window.location.origin
   });
 
-  showMessage(error ? error.message : "If the email is registered, a password reset link has been sent.");
+  showMessage(
+    error
+      ? error.message
+      : "If the email is registered, a password reset link has been sent."
+  );
 }
 
 async function loadMember(user) {
+
   setLoggedIn(user);
+
+  ceoPanel.classList.add("hidden");
 
   const status = document.getElementById("profileStatus");
   const details = document.getElementById("profileDetails");
 
   status.textContent = "Checking your existing member record...";
   details.textContent = "";
+
+  const { data, error } = await db
+    .from("members")
+    .select("*")
+    .eq("auth_user_id", user.id)
+    .maybeSingle();
+
+  if (error) {
+
+    status.textContent =
+      "You are signed in, but your member record could not be loaded. Database access needs checking.";
+
+    console.error("Member record error:", error);
+    return;
+  }
+
+  if (!data) {
+
+    status.textContent =
+      "Your login works, but no linked member record was found yet.";
+
+    return;
+  }
+
+  status.textContent = "Member record found.";
+
+  details.textContent =
+    "Name: " + (data.full_name || user.user_metadata?.full_name || "Member") +
+    " | Account role: " + (data.role || "Member") +
+    " | Approval: " + (data.approval_status || "Pending verification") +
+    " | Payment: " + (data.registration_payment_status || "Not verified");
+
+  // Verify CEO access using the existing secure database function.
+  // Never rely on the member's displayed role alone.
+
+  const { data: isAdmin, error: adminError } =
+    await db.rpc("is_company_admin");
+
+  if (!adminError && isAdmin === true) {
+
+    ceoPanel.classList.remove("hidden");
+
+    showMessage("CEO authorization verified. Welcome to your administration dashboard.");
+
+  } else {
+
+    ceoPanel.classList.add("hidden");
+
+    if (adminError) {
+      console.error("CEO authorization check:", adminError);
+    }
+  }
+}
+
+async function signOut() {
+
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  setLoggedOut();
+  showMessage("You have signed out.");
+}
+
+db.auth.onAuthStateChange((event, session) => {
+
+  if (event === "PASSWORD_RECOVERY") {
+    showMessage("Enter your new password after opening the password recovery link.");
+  }
+
+  if (session?.user) {
+    loadMember(session.user);
+  } else {
+    setLoggedOut();
+  }
+
+});
+
+(async function startApp() {
+
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    showMessage("Could not check your login session: " + error.message);
+    return;
+  }
+
+  if (data.session?.user) {
+    await loadMember(data.session.user);
+  } else {
+    setLoggedOut();
+  }
+
+})();
+
+</script>
+
+</body>
+</html>
+.textContent = "";
 
   const { data, error } = await db
     .from("members")
