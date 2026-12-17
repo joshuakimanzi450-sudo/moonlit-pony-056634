@@ -630,3 +630,171 @@ async function loadReferrals() {
         "Referred member ID: " + referral.referred_member_id,
         "Commission recorded: KSh " + (referral.commission ?? 0),
  
+        "Status: " + (referral.status || "pending")
+      ],
+      buttons
+    );
+  });
+}
+
+async function updateReferralStatus(referral, newStatus) {
+  if (!isCEOAdmin || !currentUser) {
+    showMessage("Administrator access required.");
+    return;
+  }
+
+  if (!confirm("Change this referral status to " + newStatus + "?")) {
+    return;
+  }
+
+  const { error } = await db
+    .from("referrals")
+    .update({ status: newStatus })
+    .eq("id", referral.id);
+
+  if (error) {
+    showMessage("Could not update referral: " + error.message);
+    return;
+  }
+
+  showMessage("Referral status updated.");
+  await loadReferrals();
+}
+
+async function loadWithdrawals() {
+  const container = document.getElementById("withdrawalManagement");
+  showEmpty(container, "Loading withdrawal requests...");
+
+  const { data, error } = await db
+    .from("withdrawals")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(100);
+
+  if (error) {
+    showEmpty(container, "Could not load withdrawals: " + error.message);
+    return;
+  }
+
+  container.replaceChildren();
+
+  if (!data || data.length === 0) {
+    showEmpty(container, "No withdrawal requests found.");
+    return;
+  }
+
+  data.forEach(withdrawal => {
+    const buttons = [];
+
+    if (withdrawal.status !== "paid" && withdrawal.status !== "rejected") {
+      buttons.push({
+        label: "Mark as processing",
+        action: () => updateWithdrawalStatus(withdrawal, "processing")
+      });
+
+      buttons.push({
+        label: "Mark as paid",
+        action: () => updateWithdrawalStatus(withdrawal, "paid")
+      });
+
+      buttons.push({
+        label: "Reject request",
+        danger: true,
+        action: () => updateWithdrawalStatus(withdrawal, "rejected")
+      });
+    }
+
+    makeRecord(
+      container,
+      "Withdrawal request",
+      [
+        "Withdrawal ID: " + withdrawal.id,
+        "Member ID: " + withdrawal.member_id,
+        "Amount: KSh " + withdrawal.amount,
+        "M-Pesa phone: " + (withdrawal.mpesa_phone || "Not provided"),
+        "Status: " + (withdrawal.status || "pending"),
+        "Payment reference: " + (withdrawal.payout_reference || "Not recorded")
+      ],
+      buttons
+    );
+  });
+}
+
+async function updateWithdrawalStatus(withdrawal, newStatus) {
+  if (!isCEOAdmin || !currentUser) {
+    showMessage("Administrator access required.");
+    return;
+  }
+
+  let payoutReference = withdrawal.payout_reference || null;
+
+  if (newStatus === "paid") {
+    payoutReference = prompt(
+      "Enter the confirmed M-Pesa transaction reference. Only continue after sending the payment."
+    );
+
+    if (!payoutReference || !payoutReference.trim()) {
+      showMessage("Payment reference is required.");
+      return;
+    }
+  } else if (!confirm("Change withdrawal status to " + newStatus + "?")) {
+    return;
+  }
+
+  const changes = {
+    status: newStatus,
+    payout_reference: newStatus === "paid" ? payoutReference.trim() : payoutReference
+  };
+
+  const { error } = await db
+    .from("withdrawals")
+    .update(changes)
+    .eq("id", withdrawal.id);
+
+  if (error) {
+    showMessage("Could not update withdrawal: " + error.message);
+    return;
+  }
+
+  showMessage("Withdrawal status updated to " + newStatus + ".");
+  await loadWithdrawals();
+}
+
+async function signOut() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  setLoggedOut();
+  showMessage("You have signed out.");
+}
+
+db.auth.onAuthStateChange((event, session) => {
+  Promise.resolve().then(async () => {
+    if (session && session.user) {
+      await loadMember(session.user);
+    } else {
+      setLoggedOut();
+    }
+  });
+});
+
+db.auth.getSession().then(({ data, error }) => {
+  if (error) {
+    showMessage("Could not check your login session: " + error.message);
+    return;
+  }
+
+  if (data.session && data.session.user) {
+    loadMember(data.session.user);
+  } else {
+    setLoggedOut();
+  }
+});
+</script>
+</body>
+</html>
+
