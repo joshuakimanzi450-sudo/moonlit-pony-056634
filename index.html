@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif;line-height:1.6}
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif;line-height:1.6}
 header,footer{text-align:center;padding:22px;background:#111;border-bottom:1px solid #d6ad55}
 header h2,h2,h3{color:#e1bd67}
 nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:14px;background:#151515}
@@ -38,763 +37,230 @@ input,select,textarea{width:100%;padding:13px;margin:7px 0;background:#080808;co
 .admin-section{margin-top:25px;text-align:left}
 .admin-section h3{text-align:left;border-bottom:1px solid #80662e;padding-bottom:8px}
 .empty{color:#aaa;font-style:italic}
+hr{border:0;border-top:1px solid #594722;margin:20px 0}
+button:disabled{opacity:.5;cursor:not-allowed}
 </style>
 </head>
 <body>
-
 <header>
-<h2>THE GOLDEN FIVE</h2>
-<p>COMPANY LIMITED</p>
+<h2>THE GOLDEN FIVE</h2><p>COMPANY LIMITED</p>
 <p class="small">QUALITY • TRUST • PROGRESS</p>
 </header>
-
 <nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#business">Business</a>
-<a href="#members">Members</a>
-<a href="#activities">Activities</a>
-<a href="#referrals">Referrals</a>
-<a href="#contact">Contact</a>
+<a href="#home">Home</a><a href="#about">About</a><a href="#business">Business</a>
+<a href="#members">Members</a><a href="#activities">Activities</a><a href="#referrals">Referrals</a><a href="#contact">Contact</a>
 </nav>
-
 <main>
 <div class="hero" id="home">
-<p>WELCOME TO</p>
-<h1>THE GOLDEN FIVE COMPANY LIMITED</h1>
-<p>Building a cleaner future. Growing with purpose.</p>
-<p>QUALITY • TRUST • PROGRESS</p>
+<p>WELCOME TO</p><h1>THE GOLDEN FIVE COMPANY LIMITED</h1>
+<p>Building a cleaner future. Growing with purpose.</p><p>QUALITY • TRUST • PROGRESS</p>
 <a class="btn" href="#about">DISCOVER OUR COMPANY</a>
 <a class="btn secondary" href="#members">MEMBER PLATFORM</a>
 </div>
-
-<section id="about">
-<div class="wrap">
-<h2>ABOUT OUR COMPANY</h2>
-<div class="card">
-<p>THE GOLDEN FIVE COMPANY LIMITED is a business built on ambition, integrity and commitment to quality.</p>
-<p>Our mission is to provide dependable cleaning supplies and build lasting relationships with our customers.</p>
-</div>
-</div>
-</section>
-
-<section id="business">
-<div class="wrap">
-<h2>OUR BUSINESS</h2>
-<div class="grid">
+<section id="about"><div class="wrap"><h2>ABOUT OUR COMPANY</h2>
+<div class="card"><p>THE GOLDEN FIVE COMPANY LIMITED is a business built on ambition, integrity and commitment to quality.</p>
+<p>Our mission is to provide dependable cleaning supplies and build lasting relationships with our customers.</p></div></div></section>
+<section id="business"><div class="wrap"><h2>OUR BUSINESS</h2><div class="grid">
 <div class="card"><h3>Cleaning Supplies</h3><p>Providing cleaning and hygiene products for everyday needs.</p></div>
 <div class="card"><h3>Customer Service</h3><p>Professional service and lasting customer relationships.</p></div>
 <div class="card"><h3>Responsible Growth</h3><p>Building a sustainable company through trust and accountability.</p></div>
-</div>
-</div>
-</section>
+</div></div></section>
 
-<section id="members">
-<div class="wrap">
-<h2>MEMBER PLATFORM</h2>
-<p>Register or sign in to access your personal account.</p>
-
+<section id="members"><div class="wrap"><h2>MEMBER PLATFORM</h2><p>Register or sign in to access your personal account.</p>
 <div class="grid">
 <div class="card" id="authCard">
 <h3>Create a member account</h3>
-<div id="registerFields">
 <input id="fullName" type="text" placeholder="Your full name" autocomplete="name">
-</div>
+<input id="phone" type="tel" placeholder="M-Pesa phone number">
+<input id="referralCode" type="text" placeholder="Referral code (optional)">
 <input id="email" type="email" placeholder="Email address" autocomplete="email">
 <input id="password" type="password" placeholder="Password (at least 6 characters)" autocomplete="new-password">
-<button id="signupBtn" onclick="signUp()">Create account</button>
-<button id="loginBtn" class="secondary" onclick="signIn()">Sign in</button>
+<button onclick="signUp()">Create account</button><button class="secondary" onclick="signIn()">Sign in</button>
 <button class="secondary" onclick="resetPassword()">Forgot password?</button>
-<p class="small">By registering, you agree to follow the company's published membership rules.</p>
+<p class="small">Membership registration fee: KSh 500. Account creation does not guarantee membership approval or earnings.</p>
 </div>
-
 <div class="card hidden" id="dashboard">
-<h3>My Member Dashboard</h3>
-<p id="welcome"></p>
-<p id="accountEmail" class="small"></p>
+<h3>My Member Dashboard</h3><p id="welcome"></p><p id="accountEmail" class="small"></p>
 <div class="notice" id="profileStatus">Checking your member record...</div>
 <p id="profileDetails"></p>
-
 <div id="memberExtras" class="hidden">
-<h3>My Account Information</h3>
-<p id="memberType"></p>
-<p id="memberReferralCode"></p>
+<p id="memberType"></p><p id="memberReferralCode"></p>
+<hr><h3>Membership payment</h3>
+<p class="small">Pay exactly KSh 500 using the company's official Till or Paybill number. Enter the correct M-Pesa transaction code below. The CEO must verify it before membership is approved.</p>
+<div class="notice">Ask the company for its official Till/Paybill number before paying. Do not send money to an unconfirmed number.</div>
+<select id="paymentMethod"><option value="till">M-Pesa Till</option><option value="paybill">M-Pesa Paybill</option></select>
+<input id="paymentCode" type="text" placeholder="M-Pesa transaction code">
+<button onclick="submitMembershipPayment()">Submit KSh 500 payment details</button>
+<div id="myPayments"></div>
+<hr><h3>My earnings and wallet</h3>
+<div class="notice" id="walletSummary">Loading wallet...</div>
+<div id="myEarnings"></div>
+<hr><h3>Request a withdrawal</h3>
+<p class="small">Minimum withdrawal KSh 500. Requests are subject to available balance and CEO review.</p>
+<input id="withdrawAmount" type="number" min="500" step="1" placeholder="Amount in KSh">
+<input id="withdrawPhone" type="tel" placeholder="M-Pesa number to receive payment">
+<button onclick="requestWithdrawal()">Request withdrawal</button>
+<div id="myWithdrawals"></div>
 </div>
-
 <button onclick="signOut()">Sign out</button>
-</div>
-</div>
-
+</div></div>
 <div id="message" role="status" aria-live="polite"></div>
-
-<!-- CEO PANEL: only shown after the server confirms administrator access -->
 <div class="card hidden" id="ceoPanel" style="margin-top:25px;text-align:left">
-<h2>CEO ADMINISTRATION PANEL</h2>
-<p class="small">Company management area. Access is checked using the Supabase administrator function.</p>
+<h2>CEO ADMINISTRATION PANEL</h2><p class="small">CEO-only management area. Membership approval is performed only after payment verification.</p>
 <div class="notice" id="adminStatus">Checking administrator access...</div>
 <button onclick="refreshAdminData()">Refresh management records</button>
+<div class="admin-section"><h3>Pending M-Pesa membership payments</h3><div id="pendingPayments"><p class="empty">Loading...</p></div></div>
+<div class="admin-section"><h3>All Members</h3><div id="allMembers"><p class="empty">Loading...</p></div></div>
+<div class="admin-section"><h3>Referral Records</h3><p class="small">Referral approval and KSh 200 reward credit are handled automatically when the referred member's KSh 500 payment is verified.</p><div id="referralManagement"><p class="empty">Loading...</p></div></div>
+<div class="admin-section"><h3>Published Activity Tasks</h3><div id="adminActivities"><p class="empty">Loading...</p></div></div>
+<div class="admin-section"><h3>Pending Activity Submissions</h3><div id="activitySubmissions"><p class="empty">Loading...</p></div></div>
+<div class="admin-section"><h3>Withdrawal Requests</h3><p class="small">Only mark a withdrawal as paid after sending the M-Pesa payment and confirming its transaction reference.</p><div id="withdrawalManagement"><p class="empty">Loading...</p></div></div>
+</div>
+<div class="notice">Membership applications require payment verification and CEO approval. Earnings are not guaranteed.</div>
+</div></section>
 
-<div class="admin-section">
-<h3>Pending Member Applications</h3>
-<div id="pendingMembers"><p class="empty">Loading...</p></div>
-</div>
-
-<div class="admin-section">
-<h3>All Members</h3>
-<div id="allMembers"><p class="empty">Loading...</p></div>
-</div>
-
-<div class="admin-section">
-<h3>Referral Records</h3>
-<p class="small">Review referral records. Approving a referral record does not itself create or pay a commission.</p>
-<div id="referralManagement"><p class="empty">Loading...</p></div>
-</div>
-
-<div class="admin-section">
-<h3>Withdrawal Requests</h3>
-<p class="small">Only mark a withdrawal as paid after you have actually sent the payment and confirmed the transaction.</p>
-<div id="withdrawalManagement"><p class="empty">Loading...</p></div>
-</div>
-</div>
-
-<div class="notice">Member applications may require CEO approval. Account registration does not guarantee earnings or approval.</div>
-</div>
-</section>
-
-<section id="activities">
-<div class="wrap">
-<h2>ACTIVITY CATEGORIES</h2>
-<p class="small">Activities become available when genuine tasks and reward budgets are approved.</p>
-<div class="grid">
-<div class="activity">Online Surveys</div>
-<div class="activity">Watching YouTube Videos</div>
-<div class="activity">Article Writing</div>
-<div class="activity">Blog Writing</div>
-<div class="activity">Story Writing</div>
-<div class="activity">Script Creation</div>
-<div class="activity">App Testing</div>
-<div class="activity">Website Testing</div>
-<div class="activity">Data Entry</div>
-<div class="activity">Graphic Design</div>
-<div class="activity">Video Editing</div>
-<div class="activity">Translation Services</div>
-<div class="activity">Online Tutoring</div>
-<div class="activity">Voice-over Services</div>
-<div class="activity">Photography</div>
-<div class="activity">Affiliate Marketing</div>
-<div class="activity">Ecommerce</div>
-</div>
-<div class="notice">No earnings are guaranteed. Rewards require eligible work that has been reviewed and approved under company rules.</div>
-</div>
-</section>
-
-<section id="referrals">
-<div class="wrap">
-<h2>REFERRAL CENTRE</h2>
-<div class="grid">
-<div class="card"><h3>Direct Referrals</h3><p>Proposed commission: KSh 200 per approved qualifying direct referral, subject to programme rules.</p></div>
-<div class="card"><h3>Referral Records</h3><p>Verified referral records and commission history will be shown in the member dashboard once connected.</p></div>
-<div class="card"><h3>Referral Training</h3><p>Learn ethical prospecting, clear communication and respectful follow-up.</p></div>
-</div>
-<div class="notice">Referral commissions are not active until the company verifies qualifying activity and approves the programme.</div>
-</div>
-</section>
-
-<section id="contact">
-<div class="wrap">
-<h2>CONTACT US</h2>
-<div class="card">
-<p>Email: goldenfivecompany15@gmail.com</p>
-<a class="btn" href="mailto:goldenfivecompany15@gmail.com">EMAIL OUR COMPANY</a>
-</div>
-</div>
-</section>
+<section id="activities"><div class="wrap"><h2>AVAILABLE ACTIVITIES</h2>
+<p class="small">Only tasks published by the company with an approved reward budget appear here.</p>
+<div id="publishedActivities" class="grid"><p class="empty">Sign in to view available tasks.</p></div>
+<div class="notice">No earnings are guaranteed. Submitted work must be genuine, eligible and reviewed. Rewards depend on approved company budgets.</div>
+</div></section>
+<section id="referrals"><div class="wrap"><h2>REFERRAL CENTRE</h2><div class="grid">
+<div class="card"><h3>Direct Referrals</h3><p>KSh 200 direct referral reward after the referred member's KSh 500 payment is verified and membership is approved.</p></div>
+<div class="card"><h3>Referral Code</h3><p>Share your personal referral code. The system records a direct referral when a new member registers using it.</p></div>
+<div class="card"><h3>Fair Programme</h3><p>No guaranteed income. Rewards are subject to verification and company programme rules.</p></div>
+</div></div></section>
+<section id="contact"><div class="wrap"><h2>CONTACT US</h2><div class="card"><p>Email: goldenfivecompany15@gmail.com</p><a class="btn" href="mailto:goldenfivecompany15@gmail.com">EMAIL OUR COMPANY</a></div></div></section>
 </main>
-
-<footer>
-<p>© 2026 THE GOLDEN FIVE COMPANY LIMITED</p>
-<p>QUALITY • TRUST • PROGRESS</p>
-<p class="small">Building a cleaner future. Growing with purpose.</p>
-</footer>
+<footer><p>© 2026 THE GOLDEN FIVE COMPANY LIMITED</p><p>QUALITY • TRUST • PROGRESS</p><p class="small">Building a cleaner future. Growing with purpose.</p></footer>
 
 <script>
 const SUPABASE_URL = "https://nmlzgsyxubqtaimqbjkt.supabase.co";
 const SUPABASE_KEY = "sb_publishable_kMweYMWUmGnXGT0omiTE2g_DCImCpFW";
-
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+let currentUser = null, currentMember = null, isCEOAdmin = false;
 
-const message = document.getElementById("message");
-const authCard = document.getElementById("authCard");
-const dashboard = document.getElementById("dashboard");
-const ceoPanel = document.getElementById("ceoPanel");
-
-let currentUser = null;
-let isCEOAdmin = false;
-
-function showMessage(text) {
-  message.textContent = text;
+function showMessage(text){ $("message").textContent = text; }
+function showEmpty(container,text){container.replaceChildren();const p=document.createElement("p");p.className="empty";p.textContent=text;container.appendChild(p);}
+function makeRecord(container,title,lines,buttons=[]){
+ const box=document.createElement("div");box.className="record";
+ const h=document.createElement("strong");h.textContent=title;box.appendChild(h);
+ lines.forEach(line=>{const p=document.createElement("p");p.textContent=line;box.appendChild(p);});
+ buttons.forEach(item=>{const b=document.createElement("button");b.textContent=item.label;if(item.danger)b.className="danger";b.addEventListener("click",item.action);box.appendChild(b);});
+ container.appendChild(box);
 }
-
-function makeRecord(container, title, lines, buttons = []) {
-  const box = document.createElement("div");
-  box.className = "record";
-
-  const heading = document.createElement("strong");
-  heading.textContent = title;
-  box.appendChild(heading);
-
-  lines.forEach(line => {
-    const p = document.createElement("p");
-    p.textContent = line;
-    box.appendChild(p);
-  });
-
-  buttons.forEach(item => {
-    const button = document.createElement("button");
-    button.textContent = item.label;
-    if (item.danger) button.className = "danger";
-    button.addEventListener("click", item.action);
-    box.appendChild(button);
-  });
-
-  container.appendChild(box);
+function money(n){return "KSh "+Number(n||0).toLocaleString("en-KE",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function setLoggedIn(user){currentUser=user;$("authCard").classList.add("hidden");$("dashboard").classList.remove("hidden");$("welcome").textContent="Welcome, "+(user.user_metadata?.full_name||"Member");$("accountEmail").textContent=user.email||"";}
+function setLoggedOut(){
+ currentUser=null;currentMember=null;isCEOAdmin=false;$("authCard").classList.remove("hidden");$("dashboard").classList.add("hidden");$("ceoPanel").classList.add("hidden");
+ $("profileStatus").textContent="Sign in to view your member record.";$("profileDetails").textContent="";$("memberExtras").classList.add("hidden");
+ $("publishedActivities").replaceChildren();showEmpty($("publishedActivities"),"Sign in to view available tasks.");
 }
-
-function showEmpty(container, text) {
-  container.replaceChildren();
-  const p = document.createElement("p");
-  p.className = "empty";
-  p.textContent = text;
-  container.appendChild(p);
+async function ensureMember(){
+ const {data,error}=await db.rpc("register_member",{p_full_name:currentUser.user_metadata?.full_name||$("fullName").value.trim()||"Member",p_phone:$("phone").value.trim()||null,p_referral_code:$("referralCode").value.trim()||null});
+ if(error) throw error;
+ return data;
 }
-
-function setLoggedIn(user) {
-  currentUser = user;
-  authCard.classList.add("hidden");
-  dashboard.classList.remove("hidden");
-  document.getElementById("welcome").textContent =
-    "Welcome, " + (user.user_metadata?.full_name || "Member");
-  document.getElementById("accountEmail").textContent = user.email || "";
+async function signUp(){
+ const fullName=$("fullName").value.trim(),email=$("email").value.trim(),password=$("password").value;
+ if(!fullName||!email||password.length<6){showMessage("Enter your full name, valid email and password of at least 6 characters.");return;}
+ showMessage("Creating your account...");
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:fullName},emailRedirectTo:window.location.origin}});
+ if(error){showMessage(error.message);return;}
+ if(data.session&&data.user){
+  currentUser=data.user;
+  try{await ensureMember();await loadMember(data.user);showMessage("Account created. Please submit your KSh 500 membership payment details.");}
+  catch(e){showMessage("Account created, but member setup needs attention: "+e.message);}
+ }else showMessage("Registration received. Confirm your email, then sign in. Your member record will be created after sign-in.");
 }
-
-function setLoggedOut() {
-  currentUser = null;
-  isCEOAdmin = false;
-  authCard.classList.remove("hidden");
-  dashboard.classList.add("hidden");
-  ceoPanel.classList.add("hidden");
-  document.getElementById("profileStatus").textContent =
-    "Sign in to view your member record.";
-  document.getElementById("profileDetails").textContent = "";
-  document.getElementById("memberExtras").classList.add("hidden");
+async function signIn(){
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){showMessage("Enter your email and password.");return;}
+ showMessage("Signing in...");
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){showMessage(error.message);return;}
+ await loadMember(data.user);showMessage("You are signed in.");
 }
-
-async function signUp() {
-  const fullName = document.getElementById("fullName").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!fullName || !email || password.length < 6) {
-    showMessage("Enter your full name, a valid email and a password of at least 6 characters.");
-    return;
-  }
-
-  showMessage("Creating your account...");
-
-  const { data, error } = await db.auth.signUp({
-    email,
-    password,
-    options: {
-      data: { full_name: fullName },
-      emailRedirectTo: window.location.origin
-    }
-  });
-
-  if (error) {
-    showMessage(error.message);
-    return;
-  }
-
-  if (data.session && data.user) {
-    await loadMember(data.user);
-    showMessage("Your account has been created. Your member record will be checked.");
-  } else {
-    showMessage("Registration received. Check your email for the confirmation link, then sign in.");
-  }
+async function resetPassword(){
+ const email=$("email").value.trim();if(!email){showMessage("Enter your email address first.");return;}
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+ showMessage(error?error.message:"If the email is registered, a password reset link has been sent.");
 }
-
-async function signIn() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || !password) {
-    showMessage("Enter your email and password.");
-    return;
-  }
-
-  showMessage("Signing in...");
-
-  const { data, error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    showMessage(error.message);
-    return;
-  }
-
-  await loadMember(data.user);
-  showMessage("You are signed in.");
+async function checkCEOAccess(){
+ $("ceoPanel").classList.add("hidden");isCEOAdmin=false;if(!currentUser)return false;
+ const {data,error}=await db.rpc("is_company_admin");
+ if(error){console.error(error);$("adminStatus").textContent="Administrator access check failed: "+error.message;return false;}
+ if(data!==true)return false;
+ isCEOAdmin=true;$("ceoPanel").classList.remove("hidden");$("adminStatus").textContent="Administrator access confirmed.";
+ await refreshAdminData();return true;
 }
-
-async function resetPassword() {
-  const email = document.getElementById("email").value.trim();
-
-  if (!email) {
-    showMessage("Enter your email address first.");
-    return;
-  }
-
-  const { error } = await db.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin
-  });
-
-  showMessage(error ? error.message : "If the email is registered, a password reset link has been sent.");
+async function loadMember(user){
+ setLoggedIn(user);$("profileStatus").textContent="Checking your member record...";
+ try{
+  await ensureMember();
+  const {data,error}=await db.from("members").select("*").eq("auth_user_id",user.id).maybeSingle();
+  if(error)throw error;
+  if(!data){$("profileStatus").textContent="No member record was returned. Please contact the company.";await checkCEOAccess();return;}
+  currentMember=data;
+  $("profileStatus").textContent="Membership status: "+(data.approval_status||"pending")+" | Payment: "+(data.registration_payment_status||"unpaid");
+  $("profileDetails").textContent="Name: "+(data.full_name||"Member")+" | Role: "+(data.role||"Member");
+  $("memberType").textContent="Member type: "+(data.member_type||"Member");
+  $("memberReferralCode").textContent="Your referral code: "+(data.referral_code||"Not assigned");
+  $("memberExtras").classList.remove("hidden");
+  await Promise.all([loadMyPayments(),loadWallet(),loadMyWithdrawals(),loadPublishedActivities()]);
+ }catch(e){$("profileStatus").textContent="Member record could not be loaded: "+e.message;console.error(e);}
+ await checkCEOAccess();
 }
-
-async function checkCEOAccess() {
-  ceoPanel.classList.add("hidden");
-  isCEOAdmin = false;
-
-  if (!currentUser) return false;
-
-  const { data, error } = await db.rpc("is_company_admin");
-
-  if (error) {
-    console.error("CEO access check failed:", error);
-    document.getElementById("adminStatus").textContent =
-      "Administrator access could not be checked. Please check the Supabase function permissions.";
-    return false;
-  }
-
-  if (data !== true) return false;
-
-  isCEOAdmin = true;
-  ceoPanel.classList.remove("hidden");
-  document.getElementById("adminStatus").textContent =
-    "Administrator access confirmed. Welcome to the CEO management area.";
-
-  await refreshAdminData();
-  return true;
+async function submitMembershipPayment(){
+ if(!currentUser||!currentMember){showMessage("Sign in first.");return;}
+ if(currentMember.registration_payment_status==="verified"){showMessage("Your membership payment is already verified.");return;}
+ const code=$("paymentCode").value.trim().toUpperCase(),method=$("paymentMethod").value;
+ if(!code){showMessage("Enter the M-Pesa transaction code.");return;}
+ showMessage("Submitting payment details...");
+ const {error}=await db.from("gf_membership_payments").insert({member_id:currentMember.id,payment_method:method,mpesa_transaction_code:code,amount:500,submitted_by:currentUser.id});
+ if(error){showMessage("Payment details were not submitted: "+error.message);return;}
+ $("paymentCode").value="";showMessage("Payment details submitted. The CEO will verify the transaction.");await loadMyPayments();
 }
-
-async function loadMember(user) {
-  setLoggedIn(user);
-
-  const status = document.getElementById("profileStatus");
-  const details = document.getElementById("profileDetails");
-
-  status.textContent = "Checking your existing member record...";
-  details.textContent = "";
-  document.getElementById("memberExtras").classList.add("hidden");
-
-  const { data, error } = await db
-    .from("members")
-    .select("*")
-    .eq("auth_user_id", user.id)
-    .maybeSingle();
-
-  if (error) {
-    status.textContent =
-      "You are signed in, but your member record could not be loaded. Database access needs checking.";
-    console.error("Member record error:", error);
-    await checkCEOAccess();
-    return;
-  }
-
-  if (!data) {
-    status.textContent =
-      "Your login works, but no linked member record was found yet. Your existing member registration setup must be connected.";
-    await checkCEOAccess();
-    return;
-  }
-
-  const approval = data.approval_status || "pending";
-  status.textContent = "Member record found. Application status: " + approval;
-
-  details.textContent =
-    "Name: " + (data.full_name || user.user_metadata?.full_name || "Member") +
-    " | Account role: " + (data.role || "Member") +
-    " | Approval: " + approval;
-
-  document.getElementById("memberType").textContent =
-    "Member type: " + (data.member_type || "Not specified");
-
-  document.getElementById("memberReferralCode").textContent =
-    "Referral code: " + (data.referral_code || "Not yet assigned");
-
-  document.getElementById("memberExtras").classList.remove("hidden");
-
-  await checkCEOAccess();
+async function loadMyPayments(){
+ const c=$("myPayments");showEmpty(c,"Loading payment history...");
+ const {data,error}=await db.from("gf_membership_payments").select("payment_method,mpesa_transaction_code,amount,status,created_at,rejection_reason").eq("member_id",currentMember.id).order("created_at",{ascending:false});
+ if(error){showEmpty(c,"Could not load payment history: "+error.message);return;}
+ c.replaceChildren();if(!data?.length){showEmpty(c,"No payment submission yet.");return;}
+ data.forEach(p=>makeRecord(c,"Membership payment",["Method: M-Pesa "+p.payment_method,"Transaction code: "+p.mpesa_transaction_code,"Amount: "+money(p.amount),"Status: "+p.status,...(p.rejection_reason?["Reason: "+p.rejection_reason]:[])]));
 }
-
-async function refreshAdminData() {
-  if (!currentUser || !isCEOAdmin) {
-    showMessage("CEO administrator access is required.");
-    return;
-  }
-
-  document.getElementById("adminStatus").textContent =
-    "Loading management records...";
-
-  await Promise.all([
-    loadPendingMembers(),
-    loadAllMembers(),
-    loadReferrals(),
-    loadWithdrawals()
-  ]);
-
-  document.getElementById("adminStatus").textContent =
-    "Management records refreshed.";
+async function loadWallet(){
+ const c=$("myEarnings");showEmpty(c,"Loading earnings...");
+ const {data,error}=await db.from("activity_earnings").select("entry_type,amount,description,created_at").eq("member_id",currentMember.id).order("created_at",{ascending:false}).limit(100);
+ if(error){$("walletSummary").textContent="Wallet could not be loaded: "+error.message;return;}
+ let credits=0,debits=0;(data||[]).forEach(x=>{if(x.entry_type==="credit")credits+=Number(x.amount);else debits+=Number(x.amount);});
+ const {data:wd,error:we}=await db.from("withdrawals").select("amount,status").eq("member_id",currentMember.id);
+ if(we){$("walletSummary").textContent="Withdrawal balance could not be loaded: "+we.message;return;}
+ const reserved=(wd||[]).filter(x=>["pending","approved","paid"].includes(x.status)).reduce((s,x)=>s+Number(x.amount),0);
+ $("walletSummary").textContent="Credits: "+money(credits)+" | Debits: "+money(debits)+" | Withdrawals (pending/approved/paid): "+money(reserved)+" | Available balance: "+money(Math.max(0,credits-debits-reserved));
+ c.replaceChildren();if(!data?.length){showEmpty(c,"No earnings recorded yet.");return;}
+ data.forEach(x=>makeRecord(c,x.description||x.entry_type,[x.entry_type.toUpperCase()+": "+money(x.amount),"Date: "+new Date(x.created_at).toLocaleString()]));
 }
-
-async function loadPendingMembers() {
-  const container = document.getElementById("pendingMembers");
-  showEmpty(container, "Loading pending applications...");
-
-  const { data, error } = await db
-    .from("members")
-    .select("*")
-    .eq("approval_status", "pending")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    showEmpty(container, "Could not load pending members: " + error.message);
-    return;
-  }
-
-  container.replaceChildren();
-
-  if (!data || data.length === 0) {
-    showEmpty(container, "There are no pending member applications.");
-    return;
-  }
-
-  data.forEach(member => {
-    makeRecord(
-      container,
-      member.full_name || "Unnamed member",
-      [
-        "Email: " + (member.email || "Not provided"),
-        "Phone: " + (member.phone || "Not provided"),
-        "Member ID: " + member.id,
-        "Payment status: " + (member.registration_payment_status || "Not recorded"),
-        "Application: " + (member.approval_status || "pending")
-      ],
-      [
-        {
-          label: "Approve member",
-          action: () => updateMemberApproval(member, "approved")
-        },
-        {
-          label: "Reject member",
-          danger: true,
-          action: () => updateMemberApproval(member, "rejected")
-        }
-      ]
-    );
-  });
+async function requestWithdrawal(){
+ if(!currentMember||currentMember.approval_status!=="approved"){showMessage("Your membership must be approved before requesting a withdrawal.");return;}
+ const amount=Number($("withdrawAmount").value),phone=$("withdrawPhone").value.trim();
+ if(!Number.isFinite(amount)||amount<500||!phone){showMessage("Enter an amount of at least KSh 500 and an M-Pesa phone number.");return;}
+ const {error}=await db.rpc("request_member_withdrawal",{p_amount:amount,p_mpesa_phone:phone});
+ if(error){showMessage("Withdrawal request failed: "+error.message);return;}
+ $("withdrawAmount").value="";showMessage("Withdrawal request submitted for CEO review.");await loadMyWithdrawals();await loadWallet();
 }
-
-async function updateMemberApproval(member, newStatus) {
-  if (!isCEOAdmin || !currentUser) {
-    showMessage("Administrator access required.");
-    return;
-  }
-
-  let reason = null;
-
-  if (newStatus === "rejected") {
-    reason = prompt("Optional: Enter the reason for rejecting this application.");
-    if (reason === null) return;
-  } else {
-    if (!confirm("Approve " + (member.full_name || "this member") + "?")) return;
-  }
-
-  const changes = {
-    approval_status: newStatus,
-    approved_at: newStatus === "approved" ? new Date().toISOString() : null,
-    approved_by: newStatus === "approved" ? currentUser.id : null,
-    rejection_reason: newStatus === "rejected" ? (reason || "") : null
-  };
-
-  const { error } = await db
-    .from("members")
-    .update(changes)
-    .eq("id", member.id);
-
-  if (error) {
-    showMessage("Could not update member: " + error.message);
-    return;
-  }
-
-  showMessage("Member application updated: " + newStatus + ".");
-  await loadPendingMembers();
-  await loadAllMembers();
+async function loadMyWithdrawals(){
+ const c=$("myWithdrawals");showEmpty(c,"Loading withdrawal history...");
+ const {data,error}=await db.from("withdrawals").select("amount,status,created_at,payout_reference,rejection_reason").eq("member_id",currentMember.id).order("created_at",{ascending:false});
+ if(error){showEmpty(c,"Could not load withdrawals: "+error.message);return;}
+ c.replaceChildren();if(!data?.length){showEmpty(c,"No withdrawal requests yet.");return;}
+ data.forEach(x=>makeRecord(c,"Withdrawal "+money(x.amount),["Status: "+x.status,"Date: "+new Date(x.created_at).toLocaleString(),...(x.payout_reference?["Payout reference: "+x.payout_reference]:[]),...(x.rejection_reason?["Reason: "+x.rejection_reason]:[])]));
 }
-
-async function loadAllMembers() {
-  const container = document.getElementById("allMembers");
-  showEmpty(container, "Loading members...");
-
-  const { data, error } = await db
-    .from("members")
-    .select("*")
-    .order("created_at", { ascending: false })
-    .limit(100);
-
-  if (error) {
-    showEmpty(container, "Could not load members: " + error.message);
-    return;
-  }
-
-  container.replaceChildren();
-
-  if (!data || data.length === 0) {
-    showEmpty(container, "No member records found.");
-    return;
-  }
-
-  data.forEach(member => {
-    makeRecord(
-      container,
-      member.full_name || "Unnamed member",
-      [
-        "Email: " + (member.email || "Not provided"),
-        "Role: " + (member.role || "Member"),
-        "Approval: " + (member.approval_status || "Not recorded"),
-        "Payment: " + (member.registration_payment_status || "Not recorded"),
-        "Member ID: " + member.id
-      ]
-    );
-  });
-}
-
-async function loadReferrals() {
-  const container = document.getElementById("referralManagement");
-  showEmpty(container, "Loading referral records...");
-
-  const { data, error } = await db
-    .from("referrals")
-    .select("*")
-    .order("created_at", { ascending: false })
-    .limit(100);
-
-  if (error) {
-    showEmpty(container, "Could not load referrals: " + error.message);
-    return;
-  }
-
-  container.replaceChildren();
-
-  if (!data || data.length === 0) {
-    showEmpty(container, "No referral records found.");
-    return;
-  }
-
-  data.forEach(referral => {
-    const buttons = [];
-
-    if (referral.status !== "approved") {
-      buttons.push({
-        label: "Approve referral record",
-        action: () => updateReferralStatus(referral, "approved")
-      });
-    }
-
-    if (referral.status !== "rejected") {
-      buttons.push({
-        label: "Reject referral record",
-        danger: true,
-        action: () => updateReferralStatus(referral, "rejected")
-      });
-    }
-
-    makeRecord(
-      container,
-      "Referral record",
-      [
-        "Referral ID: " + referral.id,
-        "Referrer ID: " + referral.referrer_id,
-        "Referred member ID: " + referral.referred_member_id,
-        "Commission recorded: KSh " + (referral.commission ?? 0),
- 
-        "Status: " + (referral.status || "pending")
-      ],
-      buttons
-    );
-  });
-}
-
-async function updateReferralStatus(referral, newStatus) {
-  if (!isCEOAdmin || !currentUser) {
-    showMessage("Administrator access required.");
-    return;
-  }
-
-  if (!confirm("Change this referral status to " + newStatus + "?")) {
-    return;
-  }
-
-  const { error } = await db
-    .from("referrals")
-    .update({ status: newStatus })
-    .eq("id", referral.id);
-
-  if (error) {
-    showMessage("Could not update referral: " + error.message);
-    return;
-  }
-
-  showMessage("Referral status updated.");
-  await loadReferrals();
-}
-
-async function loadWithdrawals() {
-  const container = document.getElementById("withdrawalManagement");
-  showEmpty(container, "Loading withdrawal requests...");
-
-  const { data, error } = await db
-    .from("withdrawals")
-    .select("*")
-    .order("created_at", { ascending: false })
-    .limit(100);
-
-  if (error) {
-    showEmpty(container, "Could not load withdrawals: " + error.message);
-    return;
-  }
-
-  container.replaceChildren();
-
-  if (!data || data.length === 0) {
-    showEmpty(container, "No withdrawal requests found.");
-    return;
-  }
-
-  data.forEach(withdrawal => {
-    const buttons = [];
-
-    if (withdrawal.status !== "paid" && withdrawal.status !== "rejected") {
-      buttons.push({
-        label: "Mark as processing",
-        action: () => updateWithdrawalStatus(withdrawal, "processing")
-      });
-
-      buttons.push({
-        label: "Mark as paid",
-        action: () => updateWithdrawalStatus(withdrawal, "paid")
-      });
-
-      buttons.push({
-        label: "Reject request",
-        danger: true,
-        action: () => updateWithdrawalStatus(withdrawal, "rejected")
-      });
-    }
-
-    makeRecord(
-      container,
-      "Withdrawal request",
-      [
-        "Withdrawal ID: " + withdrawal.id,
-        "Member ID: " + withdrawal.member_id,
-        "Amount: KSh " + withdrawal.amount,
-        "M-Pesa phone: " + (withdrawal.mpesa_phone || "Not provided"),
-        "Status: " + (withdrawal.status || "pending"),
-        "Payment reference: " + (withdrawal.payout_reference || "Not recorded")
-      ],
-      buttons
-    );
-  });
-}
-
-async function updateWithdrawalStatus(withdrawal, newStatus) {
-  if (!isCEOAdmin || !currentUser) {
-    showMessage("Administrator access required.");
-    return;
-  }
-
-  let payoutReference = withdrawal.payout_reference || null;
-
-  if (newStatus === "paid") {
-    payoutReference = prompt(
-      "Enter the confirmed M-Pesa transaction reference. Only continue after sending the payment."
-    );
-
-    if (!payoutReference || !payoutReference.trim()) {
-      showMessage("Payment reference is required.");
-      return;
-    }
-  } else if (!confirm("Change withdrawal status to " + newStatus + "?")) {
-    return;
-  }
-
-  const changes = {
-    status: newStatus,
-    payout_reference: newStatus === "paid" ? payoutReference.trim() : payoutReference
-  };
-
-  const { error } = await db
-    .from("withdrawals")
-    .update(changes)
-    .eq("id", withdrawal.id);
-
-  if (error) {
-    showMessage("Could not update withdrawal: " + error.message);
-    return;
-  }
-
-  showMessage("Withdrawal status updated to " + newStatus + ".");
-  await loadWithdrawals();
-}
-
-async function signOut() {
-  const { error } = await db.auth.signOut();
-
-  if (error) {
-    showMessage(error.message);
-    return;
-  }
-
-  setLoggedOut();
-  showMessage("You have signed out.");
-}
-
-db.auth.onAuthStateChange((event, session) => {
-  Promise.resolve().then(async () => {
-    if (session && session.user) {
-      await loadMember(session.user);
-    } else {
-      setLoggedOut();
-    }
-  });
-});
-
-db.auth.getSession().then(({ data, error }) => {
-  if (error) {
-    showMessage("Could not check your login session: " + error.message);
-    return;
-  }
-
-  if (data.session && data.session.user) {
-    loadMember(data.session.user);
-  } else {
-    setLoggedOut();
-  }
-});
-</script>
-</body>
-</html>
-
+async function loadPublishedActivities(){
+ const c=$("publishedActivities");showEmpty(c,"Loading tasks...");
+ const {data,error}=await db.from("activity_types").select("id,title,description,reward_amount").eq("is_published",true).gt("reward_amount",0).order("title");
+ if(error){showEmpty(c,"Tasks could not be loaded: "+error.message);return;}
+ c.replaceChildren();if(!data?.length){showEmpty(c,"No funded tasks are currently published.");return;}
+ data.forEach(a=>{
+  const box=document.createElement("div");box.className="card";
+  const h=document.createElement("h3");h.textContent=a.title;box.appendChild(h);
+  const p=document.createEle
